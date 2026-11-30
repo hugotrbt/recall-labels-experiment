@@ -1,20 +1,21 @@
 # Recall Labels Experiment
 
-A small behavioural experiment, built with **PsychoPy**, that measures how well the labels of anatomy and physiology diagrams are recalled under three conditions. This is my M2 Biomedical Engineering assignment for the course *Mesures électrophysiologiques et comportementales*.
+A small behavioural experiment, built with **PsychoPy**, that measures how well the labels of anatomy and physiology diagrams are recalled under three conditions. This is my M2 Biomedical Engineering assignment for the course _Mesures électrophysiologiques et comportementales_.
 
 ## The experiment
 
 Each diagram is shown for **5 s** in one of three conditions:
 
-| Key | Condition | What is shown |
-|---|---|---|
-| 1 | `onlylabels` | the labels only (no figure), at their original position |
-| 2 | `onlyfigures` | the figure only (labels masked) |
-| 3 | `diagrams` | the original diagram (figure + labels) |
+| Key | Condition     | What is shown                                           |
+| --- | ------------- | ------------------------------------------------------- |
+| 1   | `onlylabels`  | the labels only (no figure), at their original position |
+| 2   | `onlyfigures` | the figure only (labels masked)                         |
+| 3   | `diagrams`    | the original diagram (figure + labels)                  |
 
 After each image, a black screen appears. The participant writes down on paper all the labels they remember, then presses **space**. The time spent on the black screen is the **reaction time (RT)**. The 10 diagrams are shown in a random order in each session.
 
 Scoring (done by hand after each session, in the Excel file):
+
 - **x**: labels recalled with correct spelling
 - **y**: misspelled labels
 - **z**: wrong or missing labels (x + y + z = number of labels of the diagram)
@@ -33,24 +34,28 @@ Scoring (done by hand after each session, in the Excel file):
 ├── figure1_accuracy.png     # Fig. 1: recall accuracy (x, y, z in %)
 ├── figure2_rt.png           # Fig. 2: reaction time (mean ± SD)
 ├── figure3_learning_curve.png  # Fig. 3: learning curve over the 5 attempts
-└── manuscript/              # 2-page manuscript (PDF)
+└── manuscript/              # 2-page manuscript (LaTeX source + PDF)
 ```
 
 Diagram IDs follow the pattern `L1_S29_F1` = Lecture 1, Slide 29, Figure 1. The file names are identical in the three stimulus folders.
 
 ## How to run the experiment
 
-1. Install **PsychoPy Standalone 2025.1.1** (tested on a MacBook Air M1, macOS 13).
-   - On Mac, if PsychoPy crashes at launch with a `wxAssertionError ... language` error, create the file `~/.psychopy3/userPrefs.cfg` containing:
-     ```
-     [app]
-     locale = en_US
-     ```
+1. Install **PsychoPy** (the experiment only uses the standard `visual`, `event` and `core` modules).
 2. Open PsychoPy → **Coder** → open `recall_labels_HT.py` → **Run**.
 3. Keys:
    - Menu: `1`, `2` or `3` to choose the condition, `escape` to quit
    - Instructions: `s` to start, then `space` for the first image
    - During the session: `space` when you have finished writing, `h` to go back to the menu, `escape` to quit (the progress is saved)
+
+> **My setup (MacBook Air M1 2020, macOS 13).** This is what worked for me; it may not be needed on other computers.
+> - Installing PsychoPy with `pip` failed (Python 3.14 too recent, packages not compiling), so I used the **PsychoPy Standalone 2025.1.1** app.
+> - PsychoPy 2026.2.5 froze in full screen on my Mac (`win.flip()` blocked); downgrading to 2025.1.1 fixed it.
+> - The app crashed at launch with a `wxAssertionError ... language` error (French system language). Creating `~/.psychopy3/userPrefs.cfg` with the lines below fixed it:
+>   ```
+>   [app]
+>   locale = en_US
+>   ```
 
 Each session creates an Excel file in `data/`, named with the date, time and condition, e.g. `2026.11.28_16h04m15s_hugo_diagrams.xlsx`. It contains `Image_ID` and `Reaction_Time` (s), plus empty `x`, `y`, `z` columns for the manual scoring. Sessions stopped before the end are excluded from the analysis.
 
@@ -62,6 +67,7 @@ python analysis_HT.py
 ```
 
 The script reads all the complete sessions in `data/` and prints:
+
 - the Pearson correlations (RT vs x, RT vs y + z)
 - the summary tables
 - the learning curve
