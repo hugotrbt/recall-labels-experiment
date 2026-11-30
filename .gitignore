@@ -1,0 +1,15 @@
+# Videos and archives (not in the repository)
+*.mov
+*.mp4
+*.zip
+
+# Course material (not mine to publish)
+EBM_Assignment_Deadline2026.11.30.pdf
+Introduction to Biomedical Signals*.pdf
+Introduction to Perception and Cognition.pdf
+
+# Local files
+.venv/
+__pycache__/
+.DS_Store
+~$*

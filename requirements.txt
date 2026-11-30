@@ -1,0 +1,8 @@
+# Analysis (analysis_HT.py)
+pandas
+openpyxl
+numpy
+matplotlib
+scipy
+
+# The experiment (recall_labels_HT.py) runs with PsychoPy Standalone 2025.1.1
