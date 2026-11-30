@@ -1,6 +1,6 @@
 # Recall Labels Experiment
 
-A small behavioural experiment, built with **PsychoPy**, that measures how well the labels of anatomy and physiology diagrams are recalled under three conditions. This is my M2 Biomedical Engineering assignment for the course *Mesures électrophysiologiques et comportementales* (EBM).
+A small behavioural experiment, built with **PsychoPy**, that measures how well the labels of anatomy and physiology diagrams are recalled under three conditions. This is my M2 Biomedical Engineering assignment for the course *Mesures électrophysiologiques et comportementales*.
 
 ## The experiment
 
@@ -33,7 +33,7 @@ Scoring (done by hand after each session, in the Excel file):
 ├── figure1_accuracy.png     # Fig. 1: recall accuracy (x, y, z in %)
 ├── figure2_rt.png           # Fig. 2: reaction time (mean ± SD)
 ├── figure3_learning_curve.png  # Fig. 3: learning curve over the 5 attempts
-└── manuscript/              # 2-page manuscript (LaTeX source + PDF)
+└── manuscript/              # 2-page manuscript (PDF)
 ```
 
 Diagram IDs follow the pattern `L1_S29_F1` = Lecture 1, Slide 29, Figure 1. The file names are identical in the three stimulus folders.
